@@ -1,0 +1,6 @@
+{
+  "python.analysis.extraPaths": [
+    "services/ai-service/chat",
+    "services/ai-service/analytics"
+  ]
+}

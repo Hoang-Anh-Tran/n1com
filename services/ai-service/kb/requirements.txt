@@ -1,0 +1,10 @@
+# === Core Backend ===
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+
+# === RAG & Vector DB ===
+langchain-text-splitters
+chromadb
+sentence-transformers

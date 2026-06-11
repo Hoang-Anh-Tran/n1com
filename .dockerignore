@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+.env
+.git
+.gitignore
+.vscode
+*.md
+!knowledge_base/documents/*.md
+node_modules
+.pytest_cache
+knowledge_base/chroma_db
+models/checkpoints
+data/ecommerce.db

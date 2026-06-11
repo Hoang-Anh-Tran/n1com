@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hệ thống phân tích hành vi khách hàng và tư vấn dịch vụ e-commerce bằng AI">
+    <title>E-Commerce AI | Phân Tích & Tư Vấn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="layout-dashboard" style="width:24px;height:24px;"></i>
+                </div>
+                <span class="logo-text">E-Commerce AI</span>
+            </div>
+        </div>
+
+        <ul class="sidebar-nav">
+            <li>
+                <a href="#dashboard" class="nav-link active" data-page="dashboard" id="nav-dashboard">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#chat" class="nav-link" data-page="chat" id="nav-chat">
+                    <i data-lucide="message-square-text"></i>
+                    <span>Chat Tư Vấn</span>
+                    <div class="nav-badge" id="chat-badge" style="display:none;">AI</div>
+                </a>
+            </li>
+            <li>
+                <a href="#analytics" class="nav-link" data-page="analytics" id="nav-analytics">
+                    <i data-lucide="brain-circuit"></i>
+                    <span>AI Analytics</span>
+                </a>
+            </li>
+            <li>
+                <a href="#kb" class="nav-link" data-page="kb" id="nav-kb">
+                    <i data-lucide="book-marked"></i>
+                    <span>Knowledge Base</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <div class="status-dot"></div>
+                <span>Hệ thống hoạt động</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        <!-- ==================== DASHBOARD PAGE ==================== -->
+        <section id="page-dashboard" class="page active">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="page-subtitle">Tổng quan hệ thống phân tích hành vi khách hàng</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="Dashboard.refresh()">
+                        <i data-lucide="refresh-cw" style="width:16px;height:16px;margin-right:8px;"></i>
+                        Làm mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card stat-card-purple">
+                    <div class="stat-icon"><i data-lucide="users"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-customers">--</span>
+                        <span class="stat-label">Khách hàng</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-blue">
+                    <div class="stat-icon"><i data-lucide="package"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-products">--</span>
+                        <span class="stat-label">Sản phẩm</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-green">
+                    <div class="stat-icon"><i data-lucide="shopping-cart"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-orders">--</span>
+                        <span class="stat-label">Đơn hàng</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-orange">
+                    <div class="stat-icon"><i data-lucide="banknote"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-revenue">--</span>
+                        <span class="stat-label">Doanh thu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Doanh thu theo tháng</h3>
+                    <canvas id="chart-revenue"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Phân khúc khách hàng</h3>
+                    <canvas id="chart-segments"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Phân bố hành vi</h3>
+                    <canvas id="chart-actions"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Top sản phẩm bán chạy</h3>
+                    <div id="top-products-list" class="top-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHAT PAGE ==================== -->
+        <section id="page-chat" class="page">
+            <!-- Category Selector Bar -->
+            <div class="category-bar" id="category-bar">
+                <div class="category-bar-label">Chọn danh mục tư vấn:</div>
+                <div class="category-tabs" id="category-tabs">
+                    <button class="category-tab active" data-category="y_te" data-color="#22c55e" onclick="Chat.selectCategory('y_te')">
+                        <span class="cat-icon">🏥</span>
+                        <span class="cat-name">Y tế</span>
+                    </button>
+                    <button class="category-tab" data-category="dien_tu" data-color="#3b82f6" onclick="Chat.selectCategory('dien_tu')">
+                        <span class="cat-icon">💻</span>
+                        <span class="cat-name">Điện tử</span>
+                    </button>
+                    <button class="category-tab" data-category="thoi_trang" data-color="#ec4899" onclick="Chat.selectCategory('thoi_trang')">
+                        <span class="cat-icon">👗</span>
+                        <span class="cat-name">Thời trang</span>
+                    </button>
+                    <button class="category-tab" data-category="do_choi" data-color="#f59e0b" onclick="Chat.selectCategory('do_choi')">
+                        <span class="cat-icon">🧸</span>
+                        <span class="cat-name">Đồ chơi</span>
+                    </button>
+                    <button class="category-tab" data-category="nha_cua" data-color="#8b5cf6" onclick="Chat.selectCategory('nha_cua')">
+                        <span class="cat-icon">🏠</span>
+                        <span class="cat-name">Nhà cửa</span>
+                    </button>
+                    <button class="category-tab" data-category="the_thao" data-color="#f97316" onclick="Chat.selectCategory('the_thao')">
+                        <span class="cat-icon">⚽</span>
+                        <span class="cat-name">Thể thao</span>
+                    </button>
+                    <button class="category-tab" data-category="sach" data-color="#06b6d4" onclick="Chat.selectCategory('sach')">
+                        <span class="cat-icon">📚</span>
+                        <span class="cat-name">Sách</span>
+                    </button>
+                    <button class="category-tab" data-category="lam_dep" data-color="#e11d48" onclick="Chat.selectCategory('lam_dep')">
+                        <span class="cat-icon">💄</span>
+                        <span class="cat-name">Làm đẹp</span>
+                    </button>
+                    <button class="category-tab" data-category="thuc_pham" data-color="#84cc16" onclick="Chat.selectCategory('thuc_pham')">
+                        <span class="cat-icon">🍜</span>
+                        <span class="cat-name">Thực phẩm</span>
+                    </button>
+                    <button class="category-tab" data-category="o_to" data-color="#64748b" onclick="Chat.selectCategory('o_to')">
+                        <span class="cat-icon">🚗</span>
+                        <span class="cat-name">Ô tô & Xe</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <!-- Chat Main -->
+                <div class="chat-main">
+                    <div class="chat-header" id="chat-header">
+                        <div class="chat-header-left">
+                            <div class="chat-avatar" id="chat-bot-avatar" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                                🏥
+                            </div>
+                            <div>
+                                <h2 id="chat-bot-name">Chuyên gia Y tế AI</h2>
+                                <span class="chat-status">● Trực tuyến</span>
+                            </div>
+                        </div>
+                        <div class="chat-header-right">
+                            <div class="customer-select-wrapper">
+                                <label for="customer-select">Khách hàng:</label>
+                                <input type="text" id="customer-search-input" placeholder="Tìm ID khách hàng..." class="input-sm" autocomplete="off">
+                                <div id="customer-dropdown" class="customer-dropdown"></div>
+                            </div>
+                            <button class="btn btn-sm btn-outline" onclick="Chat.newSession()" title="Cuộc trò chuyện mới">
+                                <i data-lucide="plus" style="width:16px;height:16px;margin-right:4px;"></i>
+                                Mới
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-welcome" id="chat-welcome">
+                            <div class="welcome-icon" id="welcome-icon">🏥</div>
+                            <h3 id="welcome-title">Xin chào! Tôi là Chuyên gia Y tế AI.</h3>
+                            <p id="welcome-desc">Tôi chuyên tư vấn về thuốc, thiết bị y tế và thực phẩm chức năng. Hãy hỏi tôi bất cứ điều gì về sức khỏe!</p>
+                            <div class="suggested-questions" id="suggested-questions"></div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="chat-input-wrapper">
+                            <textarea
+                                id="chat-input"
+                                placeholder="Nhập câu hỏi của bạn..."
+                                rows="1"
+                                maxlength="2000"
+                            ></textarea>
+                            <button id="chat-send-btn" class="btn-send" onclick="Chat.send()" disabled>
+                                <i data-lucide="send"></i>
+                            </button>
+                        </div>
+                        <span class="chat-hint">Enter để gửi • Shift+Enter xuống dòng</span>
+                    </div>
+                </div>
+
+                <!-- Chat Sidebar - Customer Context -->
+                <div class="chat-sidebar" id="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <h3>Thông tin khách hàng</h3>
+                    </div>
+                    <div class="chat-sidebar-content" id="customer-context">
+                        <div class="empty-state-sm">
+                            <span>👤</span>
+                            <p>Chọn khách hàng để xem thông tin và cá nhân hóa tư vấn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== AI ANALYTICS PAGE ==================== -->
+        <section id="page-analytics" class="page">
+            <div class="page-header">
+                <div>
+                    <h1>🤖 AI Deep Learning Analytics</h1>
+                    <p class="page-subtitle">So sánh 3 mô hình RNN, LSTM, BiLSTM — Dự đoán hành vi người dùng</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="Analytics.checkModels()" id="btn-check-models">
+                        <i data-lucide="cpu" style="width:16px;height:16px;margin-right:8px;"></i>
+                        Trạng thái Models
+                    </button>
+                </div>
+            </div>
+
+            <!-- Model Status Cards (RNN / LSTM / BiLSTM) -->
+            <div id="models-status-bar" class="models-status-bar">
+                <div class="model-status-card" data-model="rnn">
+                    <div class="model-icon">🔴</div>
+                    <div class="model-info">
+                        <span class="model-name">RNN</span>
+                        <span class="model-type">Vanilla RNN</span>
+                    </div>
+                    <div class="model-dot" id="model-dot-rnn"></div>
+                </div>
+                <div class="model-status-card" data-model="lstm">
+                    <div class="model-icon">🔵</div>
+                    <div class="model-info">
+                        <span class="model-name">LSTM</span>
+                        <span class="model-type">Standard LSTM</span>
+                    </div>
+                    <div class="model-dot" id="model-dot-lstm"></div>
+                </div>
+                <div class="model-status-card" data-model="bilstm">
+                    <div class="model-icon">🟢</div>
+                    <div class="model-info">
+                        <span class="model-name">BiLSTM</span>
+                        <span class="model-type">Bidirectional LSTM</span>
+                    </div>
+                    <div class="model-dot" id="model-dot-bilstm"></div>
+                </div>
+            </div>
+
+            <!-- Analysis Tabs -->
+            <div class="analysis-tabs">
+                <button class="analysis-tab active" onclick="Analytics.switchMode('comparison')" id="tab-comparison">
+                    <i data-lucide="bar-chart-3" style="width:16px;height:16px;margin-right:6px;"></i>
+                    So sánh Models
+                </button>
+                <button class="analysis-tab" onclick="Analytics.switchMode('predict')" id="tab-predict">
+                    <i data-lucide="brain" style="width:16px;height:16px;margin-right:6px;"></i>
+                    Dự đoán Hành vi
+                </button>
+                <button class="analysis-tab" onclick="Analytics.switchMode('plots')" id="tab-plots">
+                    <i data-lucide="line-chart" style="width:16px;height:16px;margin-right:6px;"></i>
+                    Visualization
+                </button>
+            </div>
+
+            <!-- ═══ COMPARISON MODE ═══ -->
+            <div id="mode-comparison" class="analysis-mode active">
+                <div id="comparison-result"></div>
+                <div id="comparison-empty" class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <h3>Model Comparison</h3>
+                    <p>Nhấn "Trạng thái Models" để xem kết quả so sánh 3 mô hình</p>
+                </div>
+            </div>
+
+            <!-- ═══ PREDICT MODE ═══ -->
+            <div id="mode-predict" class="analysis-mode">
+                <div class="sentiment-input-card">
+                    <h3>🔮 Dự đoán hành vi tiếp theo</h3>
+                    <p class="text-muted">Nhập chuỗi hành vi của khách hàng, model_best sẽ dự đoán hành vi tiếp theo</p>
+                    <div class="sentiment-form">
+                        <div class="predict-input-group">
+                            <label>Chuỗi hành vi (phân cách bằng dấu phẩy):</label>
+                            <input type="text" id="predict-actions" placeholder="view, click, add_to_cart" value="view, click, add_to_cart" class="input">
+                        </div>
+                        <div class="predict-input-group" style="margin-top:12px;">
+                            <label>Chuỗi Product IDs:</label>
+                            <input type="text" id="predict-products" placeholder="PRD-0001, PRD-0001, PRD-0001" value="PRD-0001, PRD-0001, PRD-0001" class="input">
+                        </div>
+                        <div class="sentiment-options" style="margin-top:12px;">
+                            <button class="btn btn-primary" onclick="Analytics.predictAction()">
+                                <i data-lucide="sparkles" style="width:16px;height:16px;margin-right:6px;"></i>
+                                Dự đoán
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="predict-result" style="display:none;"></div>
+            </div>
+
+            <!-- ═══ PLOTS MODE ═══ -->
+            <div id="mode-plots" class="analysis-mode">
+                <div id="plots-gallery" class="plots-gallery">
+                    <div class="empty-state">
+                        <div class="empty-icon">📈</div>
+                        <h3>Training Visualization</h3>
+                        <p>Nhấn "Trạng thái Models" để tải kết quả training plots</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KB PAGE ==================== -->
+        <section id="page-kb" class="page">
+            <div class="page-header">
+                <div>
+                    <h1>Knowledge Base</h1>
+                    <p class="page-subtitle">Quản lý cơ sở kiến thức cho chatbot tư vấn</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="KB.rebuildIndex()">
+                        <i data-lucide="refresh-cw" style="width:16px;height:16px;margin-right:8px;"></i>
+                        Rebuild Index
+                    </button>
+                    <button class="btn btn-primary" onclick="KB.showCreateForm()">
+                        <i data-lucide="plus" style="width:16px;height:16px;margin-right:8px;"></i>
+                        Thêm Document
+                    </button>
+                </div>
+            </div>
+
+            <!-- KB Stats -->
+            <div class="kb-stats" id="kb-stats">
+                <div class="kb-stat">
+                    <span class="kb-stat-value" id="kb-total-docs">--</span>
+                    <span class="kb-stat-label">Documents</span>
+                </div>
+                <div class="kb-stat">
+                    <span class="kb-stat-value" id="kb-total-chunks">--</span>
+                    <span class="kb-stat-label">Chunks</span>
+                </div>
+                <div class="kb-stat">
+                    <span class="kb-stat-value" id="kb-embedding-model">--</span>
+                    <span class="kb-stat-label">Embedding Model</span>
+                </div>
+            </div>
+
+            <!-- KB Search -->
+            <div class="kb-search-section">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="kb-search-input" placeholder="Tìm kiếm trong Knowledge Base...">
+                    <button class="btn btn-sm btn-primary" onclick="KB.search()">Tìm</button>
+                </div>
+                <div id="kb-search-results" class="kb-search-results" style="display:none;"></div>
+            </div>
+
+            <!-- Documents List -->
+            <div id="kb-documents-list" class="kb-documents-list"></div>
+
+            <!-- Document Editor Modal -->
+            <div id="kb-editor-modal" class="modal" style="display:none;">
+                <div class="modal-overlay" onclick="KB.closeEditor()"></div>
+                <div class="modal-content modal-lg">
+                    <div class="modal-header">
+                        <h3 id="kb-editor-title">Thêm Document</h3>
+                        <button class="modal-close" onclick="KB.closeEditor()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="kb-doc-filename">Tên file</label>
+                            <input type="text" id="kb-doc-filename" placeholder="vd: product_guide.md" class="input">
+                        </div>
+                        <div class="form-group">
+                            <label for="kb-doc-content">Nội dung (Markdown)</label>
+                            <textarea id="kb-doc-content" class="input textarea-lg" rows="20" placeholder="Nhập nội dung markdown..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline" onclick="KB.closeEditor()">Hủy</button>
+                        <button class="btn btn-primary" id="kb-save-btn" onclick="KB.saveDocument()">Lưu</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/js/app.js?v=4"></script>
+    <script src="/js/dashboard.js?v=4"></script>
+    <script src="/js/analytics.js?v=4"></script>
+    <script src="/js/chat.js?v=4"></script>
+    <script src="/js/kb-manager.js?v=4"></script>
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>

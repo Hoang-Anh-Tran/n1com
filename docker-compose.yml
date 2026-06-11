@@ -1,0 +1,157 @@
+version: '3.8'
+
+services:
+
+  # ============================================================
+  # API GATEWAY (Nginx - Port 80)
+  # ============================================================
+  gateway:
+    image: nginx:alpine
+    container_name: ecommerce-gateway
+    ports:
+      - "80:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - chat-service
+      - analytics-service
+      - kb-service
+      - product-service
+      - frontend-service
+      - user-frontend-service
+    restart: unless-stopped
+    networks:
+      - ecommerce-net
+
+  # ============================================================
+  # FRONTEND SERVICE — AI Admin Panel (Nginx static)
+  # ============================================================
+  frontend-service:
+    build:
+      context: ./services/frontend-service
+      dockerfile: Dockerfile
+    container_name: ecommerce-frontend
+    restart: unless-stopped
+    networks:
+      - ecommerce-net
+
+  # ============================================================
+  # USER FRONTEND — Customer & Staff E-Commerce Portal
+  # ============================================================
+  user-frontend-service:
+    image: nginx:alpine
+    container_name: ecommerce-user-frontend
+    volumes:
+      - ./frontend-user:/usr/share/nginx/html:ro
+    expose:
+      - "80"
+    restart: unless-stopped
+    networks:
+      - ecommerce-net
+
+  # ============================================================
+  # CHAT SERVICE (RAG + Ollama - Port 8001)
+  # ============================================================
+  chat-service:
+    build:
+      context: ./services/chat-service
+      dockerfile: Dockerfile
+    container_name: ecommerce-chat
+    expose:
+      - "8001"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DB_NAME=${MONGODB_DB_NAME}
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-paraphrase-multilingual-MiniLM-L12-v2}
+      - APP_PORT=8001
+      - DEBUG=${DEBUG:-false}
+    volumes:
+      - chroma_data:/app/knowledge_base/chroma_db
+      - kb_documents:/app/knowledge_base/documents
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - ecommerce-net
+
+  # ============================================================
+  # ANALYTICS SERVICE (Behavior Model - Port 8002)
+  # ============================================================
+  analytics-service:
+    build:
+      context: ./services/analytics-service
+      dockerfile: Dockerfile
+    container_name: ecommerce-analytics
+    expose:
+      - "8002"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - MONGODB_DB_NAME=${MONGODB_DB_NAME}
+      - APP_PORT=8002
+      - DEBUG=${DEBUG:-false}
+    volumes:
+      - analytics_checkpoints:/app/models/checkpoints
+    restart: unless-stopped
+    networks:
+      - ecommerce-net
+
+  # ============================================================
+  # KB SERVICE (ChromaDB CRUD - Port 8003)
+  # ============================================================
+  kb-service:
+    build:
+      context: ./services/kb-service
+      dockerfile: Dockerfile
+    container_name: ecommerce-kb
+    expose:
+      - "8003"
+    environment:
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-paraphrase-multilingual-MiniLM-L12-v2}
+      - APP_PORT=8003
+      - DEBUG=${DEBUG:-false}
+    volumes:
+      - chroma_data:/app/knowledge_base/chroma_db
+      - kb_documents:/app/knowledge_base/documents
+    restart: unless-stopped
+    networks:
+      - ecommerce-net
+
+  # ============================================================
+  # PRODUCT SERVICE (10 Categories + Multi-Bot Chat - Port 8004)
+  # ============================================================
+  product-service:
+    build:
+      context: ./services/product-service
+      dockerfile: Dockerfile
+    container_name: ecommerce-product
+    expose:
+      - "8004"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-paraphrase-multilingual-MiniLM-L12-v2}
+      - APP_PORT=8004
+      - DEBUG=${DEBUG:-false}
+    volumes:
+      - product_chroma:/app/chroma_db
+      - ./services/product-service/knowledge_base/documents:/app/knowledge_base/documents:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - ecommerce-net
+
+# ============================================================
+# NETWORKS & VOLUMES
+# ============================================================
+networks:
+  ecommerce-net:
+    driver: bridge
+
+volumes:
+  chroma_data:           # chat-service & kb-service shared
+  kb_documents:          # shared documents
+  analytics_checkpoints: # model checkpoints
+  product_chroma:        # product-service isolated 10 collections

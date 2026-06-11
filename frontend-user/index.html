@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopAI — Mua sắm thông minh với AI</title>
+    <meta name="description"
+        content="ShopAI — Nền tảng thương mại điện tử với 10 danh mục sản phẩm và trợ lý AI chuyên sâu cho từng lĩnh vực.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/user.css?v=9">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div class="modal-overlay" id="auth-modal" style="display:none;">
+        <div class="modal auth-modal">
+            <button class="modal-close" onclick="AuthUI.close()">×</button>
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="AuthUI.showTab('login')">Đăng nhập</button>
+                <button class="auth-tab" id="tab-register" onclick="AuthUI.showTab('register')">Đăng ký</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="form-login" class="auth-form active">
+                <div class="auth-header">
+                    <div class="auth-icon" style="color:var(--primary)">
+                        <i data-lucide="lock-keyhole" style="width:40px;height:40px;"></i>
+                    </div>
+                    <h2>Chào mừng trở lại!</h2>
+                    <p>Đăng nhập vào tài khoản của bạn</p>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="email@example.com" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="login-password" placeholder="••••••••" class="form-input">
+                </div>
+                <div class="form-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember-me"> Ghi nhớ đăng nhập
+                    </label>
+                    <a href="#" class="link-sm">Quên mật khẩu?</a>
+                </div>
+                <button class="btn-auth" onclick="AuthUI.login()">Đăng nhập</button>
+                <div class="auth-divider"><span>hoặc</span></div>
+                <button class="btn-auth btn-auth-outline" onclick="AuthUI.staffLogin()">
+                    <i data-lucide="shield-check" style="width:18px;height:18px;margin-right:8px;"></i> Đăng nhập Staff
+                    / Admin
+                </button>
+                <div class="auth-error" id="login-error"></div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="form-register" class="auth-form">
+                <div class="auth-header">
+                    <div class="auth-icon" style="color:var(--secondary)">
+                        <i data-lucide="sparkles" style="width:40px;height:40px;"></i>
+                    </div>
+                    <h2>Tạo tài khoản mới</h2>
+                    <p>Tham gia ShopAI và mua sắm thông minh hơn</p>
+                </div>
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" id="reg-name" placeholder="Nguyễn Văn A" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" placeholder="email@example.com" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="tel" id="reg-phone" placeholder="0912 345 678" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="reg-password" placeholder="Tối thiểu 8 ký tự" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Xác nhận mật khẩu</label>
+                    <input type="password" id="reg-confirm" placeholder="••••••••" class="form-input">
+                </div>
+                <button class="btn-auth" onclick="AuthUI.register()">Tạo tài khoản</button>
+                <div class="auth-error" id="register-error"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STAFF LOGIN MODAL ==================== -->
+    <div class="modal-overlay" id="staff-modal" style="display:none;">
+        <div class="modal auth-modal">
+            <button class="modal-close" onclick="document.getElementById('staff-modal').style.display='none'">×</button>
+            <div class="auth-form active">
+                <div class="auth-header">
+                    <div class="auth-icon" style="color:var(--accent-orange)">
+                        <i data-lucide="building-2" style="width:40px;height:40px;"></i>
+                    </div>
+                    <h2>Staff Portal</h2>
+                    <p>Đăng nhập vào hệ thống quản lý nội bộ</p>
+                </div>
+                <div class="staff-notice">
+                    <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+                    Khu vực dành riêng cho nhân viên ShopAI
+                </div>
+                <div class="form-group">
+                    <label>Mã nhân viên / Email</label>
+                    <input type="text" id="staff-id" placeholder="STAFF-001 hoặc email@shopai.com" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="staff-password" placeholder="••••••••" class="form-input">
+                </div>
+                <button class="btn-auth" onclick="AuthUI.staffLoginSubmit()">Đăng nhập Staff</button>
+                <div class="auth-error" id="staff-error"></div>
+                <p class="text-center mt-2" style="font-size:0.8rem;color:#666;">
+                    <a href="../frontend/index.html" style="color:var(--primary)">→ Vào trang AI Admin Dashboard</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div class="drawer-overlay" id="cart-overlay" onclick="Cart.close()"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i data-lucide="shopping-cart" style="width:24px;height:24px;"></i> Giỏ hàng <span id="cart-count-badge"
+                    class="cart-badge">0</span></h3>
+            <button class="cart-close" onclick="Cart.close()">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+                <i data-lucide="shopping-bag"
+                    style="width:48px;height:48px;color:var(--text-muted);margin-bottom:12px;"></i>
+                <p>Giỏ hàng trống</p>
+                <small>Thêm sản phẩm để bắt đầu mua sắm</small>
+            </div>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display:none;">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span class="total-amount" id="cart-total-amount">0₫</span>
+            </div>
+            <button class="btn-checkout" onclick="Cart.checkout()">Thanh toán ngay →</button>
+            <button class="btn-continue" onclick="Cart.close()">Tiếp tục mua sắm</button>
+        </div>
+    </div>
+
+    <!-- ==================== CHATBOT WIDGET ==================== -->
+    <div class="chatbot-widget" id="chatbot-widget">
+        <!-- Bubble button -->
+        <button class="chat-bubble" id="chat-bubble" onclick="ChatWidget.toggle()">
+            <span class="bubble-icon"><i data-lucide="message-circle" style="width:28px;height:28px;"></i></span>
+            <span class="bubble-notif" id="bubble-notif"></span>
+        </button>
+
+        <!-- Chat window -->
+        <div class="chat-window" id="chat-window" style="display:none;">
+            <div class="cw-header">
+                <div class="cw-header-left">
+                    <div class="cw-avatar" id="cw-avatar"><i data-lucide="bot" style="width:20px;height:20px;"></i>
+                    </div>
+                    <div>
+                        <div class="cw-bot-name" id="cw-bot-name">Chuyên gia Y tế AI</div>
+                        <div class="cw-status">● Trực tuyến</div>
+                    </div>
+                </div>
+                <div class="cw-header-actions">
+                    <button class="cw-btn" onclick="ChatWidget.newSession()" title="Cuộc trò chuyện mới">
+                        <i data-lucide="refresh-cw" style="width:16px;height:16px;"></i>
+                    </button>
+                    <button class="cw-btn" onclick="ChatWidget.close()">
+                        <i data-lucide="x" style="width:18px;height:18px;"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category selector inside chat -->
+            <div class="cw-categories">
+                <div class="cw-cat-scroll">
+                    <button class="cw-cat active" data-cat="y_te" style="--c:#22c55e"
+                        onclick="ChatWidget.selectCategory('y_te')"><i data-lucide="heart-pulse"
+                            style="width:14px;height:14px;"></i> Y tế</button>
+                    <button class="cw-cat" data-cat="dien_tu" style="--c:#3b82f6"
+                        onclick="ChatWidget.selectCategory('dien_tu')"><i data-lucide="cpu"
+                            style="width:14px;height:14px;"></i> Điện tử</button>
+                    <button class="cw-cat" data-cat="thoi_trang" style="--c:#ec4899"
+                        onclick="ChatWidget.selectCategory('thoi_trang')"><i data-lucide="shirt"
+                            style="width:14px;height:14px;"></i> Thời trang</button>
+                    <button class="cw-cat" data-cat="do_choi" style="--c:#f59e0b"
+                        onclick="ChatWidget.selectCategory('do_choi')"><i data-lucide="toy-brick"
+                            style="width:14px;height:14px;"></i> Đồ chơi</button>
+                    <button class="cw-cat" data-cat="nha_cua" style="--c:#8b5cf6"
+                        onclick="ChatWidget.selectCategory('nha_cua')"><i data-lucide="home"
+                            style="width:14px;height:14px;"></i> Nhà cửa</button>
+                    <button class="cw-cat" data-cat="the_thao" style="--c:#f97316"
+                        onclick="ChatWidget.selectCategory('the_thao')"><i data-lucide="activity"
+                            style="width:14px;height:14px;"></i> Thể thao</button>
+                    <button class="cw-cat" data-cat="sach" style="--c:#06b6d4"
+                        onclick="ChatWidget.selectCategory('sach')"><i data-lucide="book-open"
+                            style="width:14px;height:14px;"></i> Sách</button>
+                    <button class="cw-cat" data-cat="lam_dep" style="--c:#e11d48"
+                        onclick="ChatWidget.selectCategory('lam_dep')"><i data-lucide="sparkles"
+                            style="width:14px;height:14px;"></i> Làm đẹp</button>
+                    <button class="cw-cat" data-cat="thuc_pham" style="--c:#84cc16"
+                        onclick="ChatWidget.selectCategory('thuc_pham')"><i data-lucide="utensils"
+                            style="width:14px;height:14px;"></i> Thực phẩm</button>
+                    <button class="cw-cat" data-cat="o_to" style="--c:#64748b"
+                        onclick="ChatWidget.selectCategory('o_to')"><i data-lucide="car"
+                            style="width:14px;height:14px;"></i> Ô tô & Xe</button>
+                </div>
+            </div>
+
+            <div class="cw-messages" id="cw-messages">
+                <div class="cw-welcome" id="cw-welcome">
+                    <div style="font-size:2rem">🏥</div>
+                    <p>Xin chào! Tôi là <strong>Chuyên gia Y tế AI</strong>. Hỏi tôi về thuốc, thiết bị y tế nhé!</p>
+                </div>
+            </div>
+
+            <div class="cw-input-row">
+                <textarea id="cw-input" placeholder="Nhập câu hỏi..." rows="1"></textarea>
+                <button class="cw-send" id="cw-send" onclick="ChatWidget.send()">
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="Page.show('home')">
+                <div class="logo-mark">
+                    <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i>
+                </div>
+                <span class="logo-text">Shop<span class="logo-ai">AI</span></span>
+            </a>
+
+            <div class="nav-search" id="nav-search">
+                <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm..."
+                    oninput="if(this.value.trim() === '') Search.go();" onkeydown="if(event.key==='Enter') Search.go()">
+                <button onclick="Search.go()">
+                    <i data-lucide="search" style="width:18px;height:18px;"></i>
+                </button>
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="ChatWidget.open()" title="Hỏi AI">
+                    <i data-lucide="message-square-text"></i>
+                    <span class="nav-btn-label">AI tư vấn</span>
+                </button>
+                <button class="nav-btn" id="cart-btn" onclick="Cart.open()">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="nav-btn-label">Giỏ hàng</span>
+                    <span class="nav-badge" id="nav-cart-count" style="display:none;">0</span>
+                </button>
+                <button class="btn-login" id="btn-login" onclick="AuthUI.open()">
+                    <i data-lucide="user" style="width:18px;height:18px;margin-right:8px;"></i>
+                    Đăng nhập
+                </button>
+                <div class="user-menu" id="user-menu" style="display:none;">
+                    <button class="user-avatar" id="user-avatar" onclick="UI.toggleUserMenu()">👤</button>
+                    <div class="user-dropdown" id="user-dropdown" style="display:none;">
+                        <div class="user-dropdown-name" id="user-dropdown-name"></div>
+                        <div class="user-dropdown-email" id="user-dropdown-email"></div>
+                        <hr class="dropdown-divider">
+                        <a class="dropdown-item" onclick="Page.show('orders')"><i data-lucide="package"
+                                style="width:14px;height:14px;margin-right:8px;"></i> Đơn hàng của tôi</a>
+                        <a class="dropdown-item" onclick="Page.show('profile')"><i data-lucide="user"
+                                style="width:14px;height:14px;margin-right:8px;"></i> Thông tin tài khoản</a>
+                        <a class="dropdown-item" onclick="Page.show('wishlist')"><i data-lucide="heart"
+                                style="width:14px;height:14px;margin-right:8px;"></i> Danh sách yêu thích</a>
+                        <hr class="dropdown-divider">
+                        <a class="dropdown-item text-danger" onclick="AuthUI.logout()"><i data-lucide="log-out"
+                                style="width:14px;height:14px;margin-right:8px;"></i> Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories nav -->
+        <div class="nav-categories">
+            <div class="nav-cat-container">
+                <a class="nav-cat" onclick="Page.showCategory('y_te')"><i data-lucide="heart-pulse"></i> Y tế</a>
+                <a class="nav-cat" onclick="Page.showCategory('dien_tu')"><i data-lucide="cpu"></i> Điện tử</a>
+                <a class="nav-cat" onclick="Page.showCategory('thoi_trang')"><i data-lucide="shirt"></i> Thời trang</a>
+                <a class="nav-cat" onclick="Page.showCategory('do_choi')"><i data-lucide="baby"></i> Đồ chơi</a>
+                <a class="nav-cat" onclick="Page.showCategory('nha_cua')"><i data-lucide="home"></i> Nhà cửa</a>
+                <a class="nav-cat" onclick="Page.showCategory('the_thao')"><i data-lucide="activity"></i> Thể thao</a>
+                <a class="nav-cat" onclick="Page.showCategory('sach')"><i data-lucide="book-open"></i> Sách</a>
+                <a class="nav-cat" onclick="Page.showCategory('lam_dep')"><i data-lucide="sparkles"></i> Làm đẹp</a>
+                <a class="nav-cat" onclick="Page.showCategory('thuc_pham')"><i data-lucide="utensils"></i> Thực phẩm</a>
+                <a class="nav-cat" onclick="Page.showCategory('o_to')"><i data-lucide="car"></i> Ô tô & Xe</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGES ==================== -->
+    <main class="main-wrapper">
+
+        <!-- HOME PAGE -->
+        <div id="page-home" class="user-page active">
+            <!-- Hero section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">✨ AI-Powered Shopping</div>
+                    <h1 class="hero-title">Mua sắm thông minh<br><span class="gradient-text">với 10 chuyên gia AI</span>
+                    </h1>
+                    <p class="hero-desc">Mỗi danh mục sản phẩm có một AI chuyên biệt riêng — tư vấn chuyên sâu, không
+                        hallucinate, luôn chính xác.</p>
+                    <div class="hero-actions">
+                        <button class="btn-hero-primary" onclick="Page.show('shop')">Khám phá ngay →</button>
+                        <button class="btn-hero-secondary" onclick="ChatWidget.open()">💬 Hỏi AI tư vấn</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><strong>10</strong><span>Chuyên gia AI</span></div>
+                        <div class="hero-stat"><strong>50K+</strong><span>Sản phẩm</span></div>
+                        <div class="hero-stat"><strong>99%</strong><span>Độ chính xác</span></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-cards">
+                        <div class="hero-card c1"><i data-lucide="heart-pulse"></i><br><small>Y tế AI</small></div>
+                        <div class="hero-card c2"><i data-lucide="cpu"></i><br><small>Điện tử AI</small></div>
+                        <div class="hero-card c3"><i data-lucide="shirt"></i><br><small>Thời trang AI</small></div>
+                        <div class="hero-card c4"><i data-lucide="toy-brick"></i><br><small>Đồ chơi AI</small></div>
+                        <div class="hero-card c5"><i data-lucide="home"></i><br><small>Nhà cửa AI</small></div>
+                        <div class="hero-card c6"><i data-lucide="activity"></i><br><small>Thể thao AI</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10 Category Cards -->
+            <section class="categories-section">
+                <h2 class="section-title">10 Danh mục sản phẩm</h2>
+                <p class="section-sub">Mỗi danh mục có AI chuyên gia riêng với knowledge base độc lập</p>
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2 class="section-title">Sản phẩm nổi bật</h2>
+                    <a onclick="Page.show('shop')" class="see-all">Xem tất cả →</a>
+                </div>
+                <div class="products-grid" id="featured-products">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- AI Feature Highlight -->
+            <section class="ai-highlight">
+                <div class="ai-highlight-inner">
+                    <div class="ai-hl-text">
+                        <div class="ai-hl-badge">🤖 AI Chuyên Biệt</div>
+                        <h2>Hỏi đúng chuyên gia,<br>nhận câu trả lời chính xác</h2>
+                        <p>Mỗi bot chỉ biết đúng lĩnh vực của mình. Bot Y tế không tư vấn điện tử. Bot Thời trang không
+                            nói về thực phẩm. Đó là lý do tư vấn của chúng tôi đáng tin cậy nhất.</p>
+                        <button class="btn-hero-primary" onclick="ChatWidget.open()">Thử ngay miễn phí</button>
+                    </div>
+                    <div class="ai-hl-visual">
+                        <div class="chat-demo">
+                            <div class="chat-demo-msg bot">🏥 Paracetamol 500mg dùng 1–2 viên mỗi 4–6 giờ khi cần. Không
+                                quá 8 viên/ngày.</div>
+                            <div class="chat-demo-msg user">Cảm ơn! Laptop nào tốt tầm 20 triệu?</div>
+                            <div class="chat-demo-msg bot">⚠️ Câu hỏi về điện tử không thuộc chuyên môn của tôi (Y tế).
+                                Vui lòng chọn mục 💻 Điện tử để được tư vấn chính xác nhất!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SHOP PAGE -->
+        <div id="page-shop" class="user-page">
+            <div class="shop-layout">
+                <aside class="shop-filters">
+                    <h3>Bộ lọc</h3>
+                    <div class="filter-group">
+                        <h4>Danh mục</h4>
+                        <div id="filter-categories"></div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Giá</h4>
+                        <div class="price-inputs">
+                            <div class="price-field">
+                                <label>Từ</label>
+                                <input type="number" id="price-min" placeholder="0 ₫" class="filter-input">
+                            </div>
+                            <div class="price-field">
+                                <label>Đến</label>
+                                <input type="number" id="price-max" placeholder="Ví dụ: 500,000" class="filter-input">
+                            </div>
+                        </div>
+                        <button class="btn-filter" onclick="Shop.applyFilters()">Áp dụng</button>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Sắp xếp</h4>
+                        <select class="filter-select" id="sort-by" onchange="Shop.applyFilters()">
+                            <option value="popular">Phổ biến nhất</option>
+                            <option value="price_asc">Giá tăng dần</option>
+                            <option value="price_desc">Giá giảm dần</option>
+                            <option value="newest">Mới nhất</option>
+                            <option value="rating">Đánh giá cao</option>
+                        </select>
+                    </div>
+                </aside>
+                <div class="shop-main">
+                    <div class="shop-header">
+                        <h2 id="shop-title">Tất cả sản phẩm</h2>
+                        <span id="shop-count" class="result-count"></span>
+                    </div>
+                    <div class="products-grid" id="shop-products"></div>
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDERS PAGE -->
+        <div id="page-orders" class="user-page">
+            <div class="page-container">
+                <h2 class="page-h2"><i data-lucide="package" style="margin-right:8px;"></i> Đơn hàng của tôi</h2>
+                <div id="orders-list"></div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div id="page-profile" class="user-page">
+            <div class="page-container">
+                <h2 class="page-h2"><i data-lucide="user" style="margin-right:8px;"></i> Thông tin tài khoản</h2>
+                <div class="profile-card" id="profile-card"></div>
+            </div>
+        </div>
+
+        <!-- WISHLIST PAGE -->
+        <div id="page-wishlist" class="user-page">
+            <div class="page-container">
+                <h2 class="page-h2"><i data-lucide="heart" style="margin-right:8px;"></i> Danh sách yêu thích</h2>
+                <div class="products-grid" id="wishlist-products"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">Shop<span class="logo-ai">AI</span></div>
+                <p>Nền tảng thương mại điện tử thông minh với AI chuyên biệt cho từng danh mục sản phẩm.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Danh mục</h4>
+                    <a onclick="Page.showCategory('y_te')"><i data-lucide="heart-pulse"
+                            style="width:14px;height:14px;color:var(--accent-green)"></i> Y tế & Dược phẩm</a>
+                    <a onclick="Page.showCategory('dien_tu')"><i data-lucide="cpu"
+                            style="width:14px;height:14px;color:var(--secondary)"></i> Điện tử & Công nghệ</a>
+                    <a onclick="Page.showCategory('thoi_trang')"><i data-lucide="shirt"
+                            style="width:14px;height:14px;color:var(--accent-pink)"></i> Thời trang</a>
+                    <a onclick="Page.showCategory('lam_dep')"><i data-lucide="sparkles"
+                            style="width:14px;height:14px;color:var(--accent-red)"></i> Làm đẹp</a>
+                    <a onclick="Page.showCategory('thuc_pham')"><i data-lucide="utensils"
+                            style="width:14px;height:14px;color:var(--accent-orange)"></i> Thực phẩm</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Hỗ trợ</h4>
+                    <a href="#">Chính sách đổi trả</a>
+                    <a href="#">Vận chuyển & Giao hàng</a>
+                    <a href="#">Hướng dẫn mua hàng</a>
+                    <a href="#">Liên hệ chúng tôi</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Kết nối với AI</h4>
+                    <a onclick="ChatWidget.open()"><i data-lucide="message-square" style="width:14px;height:14px;"></i>
+                        Chat với AI tư vấn</a>
+                    <a href="../frontend/index.html"><i data-lucide="layout-dashboard"
+                            style="width:14px;height:14px;"></i> AI Admin Dashboard</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 ShopAI. Built with ❤️ and 10 specialized AI bots.</p>
+        </div>
+    </footer>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Add Product Modal -->
+    <div class="modal-overlay" id="add-product-modal" style="display:none;"
+        onclick="if(event.target===this)this.style.display='none'">
+        <div class="modal auth-modal">
+            <button class="modal-close"
+                onclick="document.getElementById('add-product-modal').style.display='none'">×</button>
+            <div class="auth-header">
+                <div class="auth-icon">➕</div>
+                <h2>Thêm sản phẩm mới</h2>
+                <p>Nhập thông tin sản phẩm vào MongoDB</p>
+            </div>
+            <div class="form-group">
+                <label>Tên sản phẩm</label>
+                <input type="text" id="add-p-name" placeholder="vd: Laptop Dell XPS 15" class="form-input">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Danh mục</label>
+                    <select id="add-p-category" class="form-input">
+                        <option value="y_te">🏥 Y tế</option>
+                        <option value="dien_tu">💻 Điện tử</option>
+                        <option value="thoi_trang">👗 Thời trang</option>
+                        <option value="do_choi">🧸 Đồ chơi</option>
+                        <option value="nha_cua">🏠 Nhà cửa</option>
+                        <option value="the_thao">⚽ Thể thao</option>
+                        <option value="sach">📚 Sách</option>
+                        <option value="lam_dep">💄 Làm đẹp</option>
+                        <option value="thuc_pham">🍜 Thực phẩm</option>
+                        <option value="o_to">🚗 Ô tô & Xe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Icon (Emoji)</label>
+                    <input type="text" id="add-p-icon" placeholder="📦" class="form-input" value="📦">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Giá (VNĐ)</label>
+                <input type="number" id="add-p-price" placeholder="1000000" class="form-input">
+            </div>
+            <div class="form-group">
+                <label>Mô tả sản phẩm</label>
+                <textarea id="add-p-desc" class="form-input" rows="3"
+                    placeholder="Mô tả chi tiết sản phẩm..."></textarea>
+            </div>
+            <button class="btn-auth" onclick="Admin.submitAddProduct()">Lưu sản phẩm →</button>
+            <div id="add-product-error" class="auth-error"></div>
+        </div>
+    </div>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div class="modal-overlay" id="checkout-modal" style="display:none;"
+        onclick="if(event.target===this) CheckoutUI.close()">
+        <div class="modal checkout-modal" id="checkout-modal-content">
+            <button class="modal-close" onclick="CheckoutUI.close()">×</button>
+
+            <!-- Steps indicator -->
+            <div class="checkout-steps">
+                <div class="checkout-step active" data-step="1">
+                    <div class="step-num">1</div>
+                    <span>Giao hàng</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="checkout-step" data-step="2">
+                    <div class="step-num">2</div>
+                    <span>Thanh toán</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="checkout-step" data-step="3">
+                    <div class="step-num">3</div>
+                    <span>Xác nhận</span>
+                </div>
+            </div>
+
+            <!-- ─── Step 1: Shipping ─── -->
+            <div class="checkout-panel active" id="checkout-step-1">
+                <div class="checkout-section">
+                    <h3 class="checkout-section-title">
+                        <i data-lucide="truck" style="width:20px;height:20px;margin-right:8px;color:var(--primary)"></i>
+                        Phương thức giao hàng
+                    </h3>
+                    <div class="shipping-methods" id="shipping-methods">
+                        <label class="shipping-option active" data-method="standard">
+                            <input type="radio" name="shipping-method" value="standard" checked>
+                            <div class="shipping-option-content">
+                                <div class="shipping-option-icon">
+                                    <i data-lucide="package" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="shipping-option-info">
+                                    <div class="shipping-option-name">Giao hàng tiêu chuẩn</div>
+                                    <div class="shipping-option-desc">3-5 ngày làm việc</div>
+                                </div>
+                                <div class="shipping-option-price">Miễn phí</div>
+                            </div>
+                        </label>
+                        <label class="shipping-option" data-method="express">
+                            <input type="radio" name="shipping-method" value="express">
+                            <div class="shipping-option-content">
+                                <div class="shipping-option-icon" style="color:var(--accent-orange)">
+                                    <i data-lucide="zap" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="shipping-option-info">
+                                    <div class="shipping-option-name">Giao hàng nhanh</div>
+                                    <div class="shipping-option-desc">1-2 ngày làm việc</div>
+                                </div>
+                                <div class="shipping-option-price">30.000₫</div>
+                            </div>
+                        </label>
+                        <label class="shipping-option" data-method="sameday">
+                            <input type="radio" name="shipping-method" value="sameday">
+                            <div class="shipping-option-content">
+                                <div class="shipping-option-icon" style="color:var(--accent-red)">
+                                    <i data-lucide="rocket" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="shipping-option-info">
+                                    <div class="shipping-option-name">Giao trong ngày</div>
+                                    <div class="shipping-option-desc">Nhận hàng trong 2-4 giờ</div>
+                                </div>
+                                <div class="shipping-option-price">55.000₫</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h3 class="checkout-section-title">
+                        <i data-lucide="map-pin" style="width:20px;height:20px;margin-right:8px;color:var(--accent-red)"></i>
+                        Địa chỉ giao hàng
+                    </h3>
+                    <div class="address-form">
+                        <div class="form-row-checkout">
+                            <div class="form-group">
+                                <label>Họ và tên người nhận <span class="required">*</span></label>
+                                <input type="text" id="checkout-name" placeholder="Nguyễn Văn A" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Số điện thoại <span class="required">*</span></label>
+                                <input type="tel" id="checkout-phone" placeholder="0912 345 678" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Địa chỉ chi tiết <span class="required">*</span></label>
+                            <input type="text" id="checkout-address" placeholder="Số nhà, tên đường, tòa nhà..." class="form-input">
+                        </div>
+                        <div class="form-row-checkout">
+                            <div class="form-group">
+                                <label>Phường / Xã</label>
+                                <input type="text" id="checkout-ward" placeholder="Phường Bến Nghé" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>Quận / Huyện</label>
+                                <input type="text" id="checkout-district" placeholder="Quận 1" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tỉnh / Thành phố</label>
+                            <select id="checkout-city" class="form-input">
+                                <option value="">— Chọn tỉnh/thành —</option>
+                                <option value="Hà Nội">Hà Nội</option>
+                                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                                <option value="Đà Nẵng">Đà Nẵng</option>
+                                <option value="Hải Phòng">Hải Phòng</option>
+                                <option value="Cần Thơ">Cần Thơ</option>
+                                <option value="An Giang">An Giang</option>
+                                <option value="Bà Rịa – Vũng Tàu">Bà Rịa – Vũng Tàu</option>
+                                <option value="Bắc Giang">Bắc Giang</option>
+                                <option value="Bắc Kạn">Bắc Kạn</option>
+                                <option value="Bạc Liêu">Bạc Liêu</option>
+                                <option value="Bắc Ninh">Bắc Ninh</option>
+                                <option value="Bến Tre">Bến Tre</option>
+                                <option value="Bình Định">Bình Định</option>
+                                <option value="Bình Dương">Bình Dương</option>
+                                <option value="Bình Phước">Bình Phước</option>
+                                <option value="Bình Thuận">Bình Thuận</option>
+                                <option value="Cà Mau">Cà Mau</option>
+                                <option value="Cao Bằng">Cao Bằng</option>
+                                <option value="Đắk Lắk">Đắk Lắk</option>
+                                <option value="Đắk Nông">Đắk Nông</option>
+                                <option value="Điện Biên">Điện Biên</option>
+                                <option value="Đồng Nai">Đồng Nai</option>
+                                <option value="Đồng Tháp">Đồng Tháp</option>
+                                <option value="Gia Lai">Gia Lai</option>
+                                <option value="Hà Giang">Hà Giang</option>
+                                <option value="Hà Nam">Hà Nam</option>
+                                <option value="Hà Tĩnh">Hà Tĩnh</option>
+                                <option value="Hải Dương">Hải Dương</option>
+                                <option value="Hậu Giang">Hậu Giang</option>
+                                <option value="Hòa Bình">Hòa Bình</option>
+                                <option value="Hưng Yên">Hưng Yên</option>
+                                <option value="Khánh Hòa">Khánh Hòa</option>
+                                <option value="Kiên Giang">Kiên Giang</option>
+                                <option value="Kon Tum">Kon Tum</option>
+                                <option value="Lai Châu">Lai Châu</option>
+                                <option value="Lâm Đồng">Lâm Đồng</option>
+                                <option value="Lạng Sơn">Lạng Sơn</option>
+                                <option value="Lào Cai">Lào Cai</option>
+                                <option value="Long An">Long An</option>
+                                <option value="Nam Định">Nam Định</option>
+                                <option value="Nghệ An">Nghệ An</option>
+                                <option value="Ninh Bình">Ninh Bình</option>
+                                <option value="Ninh Thuận">Ninh Thuận</option>
+                                <option value="Phú Thọ">Phú Thọ</option>
+                                <option value="Phú Yên">Phú Yên</option>
+                                <option value="Quảng Bình">Quảng Bình</option>
+                                <option value="Quảng Nam">Quảng Nam</option>
+                                <option value="Quảng Ngãi">Quảng Ngãi</option>
+                                <option value="Quảng Ninh">Quảng Ninh</option>
+                                <option value="Quảng Trị">Quảng Trị</option>
+                                <option value="Sóc Trăng">Sóc Trăng</option>
+                                <option value="Sơn La">Sơn La</option>
+                                <option value="Tây Ninh">Tây Ninh</option>
+                                <option value="Thái Bình">Thái Bình</option>
+                                <option value="Thái Nguyên">Thái Nguyên</option>
+                                <option value="Thanh Hóa">Thanh Hóa</option>
+                                <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+                                <option value="Tiền Giang">Tiền Giang</option>
+                                <option value="Trà Vinh">Trà Vinh</option>
+                                <option value="Tuyên Quang">Tuyên Quang</option>
+                                <option value="Vĩnh Long">Vĩnh Long</option>
+                                <option value="Vĩnh Phúc">Vĩnh Phúc</option>
+                                <option value="Yên Bái">Yên Bái</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ghi chú cho đơn hàng</label>
+                            <textarea id="checkout-note" class="form-input" rows="2" placeholder="Giao giờ hành chính, gọi trước khi giao..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-actions">
+                    <button class="btn-checkout-back" onclick="CheckoutUI.close()">← Quay lại giỏ hàng</button>
+                    <button class="btn-checkout-next" onclick="CheckoutUI.goStep(2)">Tiếp tục →</button>
+                </div>
+            </div>
+
+            <!-- ─── Step 2: Payment ─── -->
+            <div class="checkout-panel" id="checkout-step-2">
+                <div class="checkout-section">
+                    <h3 class="checkout-section-title">
+                        <i data-lucide="credit-card" style="width:20px;height:20px;margin-right:8px;color:var(--secondary)"></i>
+                        Phương thức thanh toán
+                    </h3>
+                    <div class="payment-methods" id="payment-methods">
+                        <label class="payment-option active" data-method="cod">
+                            <input type="radio" name="payment-method" value="cod" checked>
+                            <div class="payment-option-content">
+                                <div class="payment-option-icon" style="background:rgba(34,197,94,0.1); color:var(--accent-green)">
+                                    <i data-lucide="banknote" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="payment-option-info">
+                                    <div class="payment-option-name">Thanh toán khi nhận hàng (COD)</div>
+                                    <div class="payment-option-desc">Thanh toán bằng tiền mặt khi nhận hàng</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option" data-method="bank">
+                            <input type="radio" name="payment-method" value="bank">
+                            <div class="payment-option-content">
+                                <div class="payment-option-icon" style="background:rgba(59,130,246,0.1); color:#3b82f6">
+                                    <i data-lucide="landmark" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="payment-option-info">
+                                    <div class="payment-option-name">Chuyển khoản ngân hàng</div>
+                                    <div class="payment-option-desc">Chuyển khoản qua Internet Banking</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option" data-method="card">
+                            <input type="radio" name="payment-method" value="card">
+                            <div class="payment-option-content">
+                                <div class="payment-option-icon" style="background:rgba(139,92,246,0.1); color:#8b5cf6">
+                                    <i data-lucide="credit-card" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="payment-option-info">
+                                    <div class="payment-option-name">Thẻ tín dụng / Ghi nợ</div>
+                                    <div class="payment-option-desc">Visa, Mastercard, JCB</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option" data-method="momo">
+                            <input type="radio" name="payment-method" value="momo">
+                            <div class="payment-option-content">
+                                <div class="payment-option-icon" style="background:rgba(236,72,153,0.1); color:#ec4899">
+                                    <i data-lucide="smartphone" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="payment-option-info">
+                                    <div class="payment-option-name">Ví MoMo</div>
+                                    <div class="payment-option-desc">Thanh toán qua ví điện tử MoMo</div>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="payment-option" data-method="zalopay">
+                            <input type="radio" name="payment-method" value="zalopay">
+                            <div class="payment-option-content">
+                                <div class="payment-option-icon" style="background:rgba(6,182,212,0.1); color:#06b6d4">
+                                    <i data-lucide="wallet" style="width:22px;height:22px"></i>
+                                </div>
+                                <div class="payment-option-info">
+                                    <div class="payment-option-name">ZaloPay</div>
+                                    <div class="payment-option-desc">Thanh toán qua ví ZaloPay</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="checkout-actions">
+                    <button class="btn-checkout-back" onclick="CheckoutUI.goStep(1)">← Quay lại</button>
+                    <button class="btn-checkout-next" onclick="CheckoutUI.goStep(3)">Tiếp tục →</button>
+                </div>
+            </div>
+
+            <!-- ─── Step 3: Confirmation ─── -->
+            <div class="checkout-panel" id="checkout-step-3">
+                <div class="checkout-section">
+                    <h3 class="checkout-section-title">
+                        <i data-lucide="clipboard-check" style="width:20px;height:20px;margin-right:8px;color:var(--accent-green)"></i>
+                        Xác nhận đơn hàng
+                    </h3>
+                    <div class="order-summary" id="checkout-summary">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+                <div class="checkout-actions">
+                    <button class="btn-checkout-back" onclick="CheckoutUI.goStep(2)">← Quay lại</button>
+                    <button class="btn-checkout-submit" id="btn-place-order" onclick="CheckoutUI.placeOrder()">
+                        <i data-lucide="shield-check" style="width:18px;height:18px;margin-right:8px"></i>
+                        Đặt hàng
+                    </button>
+                </div>
+            </div>
+
+            <div class="checkout-error" id="checkout-error"></div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal-overlay" id="product-modal" style="display:none;"
+        onclick="if(event.target===this)this.style.display='none'">
+        <div class="modal product-modal" id="product-modal-content"></div>
+    </div>
+
+    <script src="js/user.js?v=9"></script>
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

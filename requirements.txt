@@ -1,0 +1,25 @@
+# === Core Backend ===
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+python-multipart
+
+# === MongoDB ===
+motor>=3.5.0
+pymongo[srv]>=4.9.0,<4.10
+
+# === Deep Learning (custom-built LLM) ===
+torch
+numpy<2
+
+# === RAG & Knowledge Base ===
+langchain
+langchain-community
+langchain-text-splitters
+chromadb
+sentence-transformers
+
+# === Utilities ===
+jinja2
+faker

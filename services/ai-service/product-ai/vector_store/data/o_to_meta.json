@@ -1,0 +1,286 @@
+{
+  "texts": [
+    "# Phụ kiện & Đồ chơi Ô tô, Xe máy — ShopAI Tài liệu này cung cấp hướng dẫn chọn mua các phụ kiện bổ trợ, giúp tăng tính tiện nghi và an toàn cho phương tiện. ## [PHỤ KIỆN AN TOÀN (SAFETY ACCESSORIES)] # ## 1. Camera hành trình (Dash Cam)\n- **Công_dụng**: Ghi lại diễn biến khi lái xe, bằng chứng quan trọng khi xảy ra va chạm, bảo vệ lái xe trước các tranh chấp.",
+    "- **Tính_năng_cần_có**: Độ phân giải 2K/4K, cảm biến Sony Night Vision (quay đêm rõ), cảm biến va chạm G-sensor, tích hợp GPS ghi tốc độ. - **Sản_phẩm_gợi_ý**: \n    - **70mai A800S**: Quay 4K, hỗ trợ camera sau. Giá ~3.500.000đ. - **Vietmap KC01**: Cảnh báo biển báo giao thông bằng giọng nói tiếng Việt. Giá ~4.000.000đ. # ## 2.",
+    "Giá ~4.000.000đ. # ## 2. Cảm biến Áp suất lốp (TPMS)\n- **Công_dụng**: Theo dõi áp suất và nhiệt độ lốp thời gian thực, cảnh báo ngay khi lốp bị thủng hoặc quá nóng. - **Phân_loại**: Cảm biến gắn trong (an toàn, bền hơn) và cảm biến gắn ngoài (dễ lắp đặt). --- ## [CHĂM SÓC & TIỆN NGHI NỘI THẤT] # ## 1. Thảm lót sàn Ô tô\n- **Loại_thảm_6D**: Thiết kế theo form xe, che kín mặt sàn, dễ vệ sinh, thẩm mỹ cao.",
+    "- **Thảm_cao_su_(Back_Liners)**: Bền, không mùi, thoát nước tốt, phù hợp cho xe chạy dịch vụ hoặc khu vực hay mưa bùn. # ## 2. Dung dịch chăm sóc xe\n- **Dung_dịch_rửa_xe**: Nên dùng các hãng như 3M, Sonax. Tránh dùng xà phòng/nước rửa bát làm hỏng lớp sơn bong bóng. - **Xi_đánh_bóng_(Polish/Wax)**: Bảo vệ bề mặt sơn, tạo hiệu ứng lá sen và giữ xe luôn như mới.",
+    "- **Vệ_sinh_nội_thất**: Bình xịt bọt làm sạch ghế da và nhựa, loại bỏ mùi hôi. --- ## [PHỤ KIỆN XE MÁY PHỔ BIẾN] - **Giá_đỡ_điện_thoại**: Cực kỳ cần thiết cho người chạy Grab/Lalamove hoặc đi phượt. Nên chọn loại có chống rung để bảo vệ camera điện thoại. - **Thùng_sau_(Givi)**: Tăng không gian chứa đồ cho những dòng xe cốp nhỏ hoặc đi du lịch xa.",
+    "- **Đèn_trợ_sáng_(L4/L6)**: Hỗ trợ ánh sáng khi đi đêm ở những cung đường thiếu đèn đường. (Lưu_ý: Cần lắp đặt đúng quy định để không làm chói mắt xe đối diện). --- ## [MẸO CHỌN PHỤ KIỆN CHẤT LƯỢNG]\n- **Kiểm_tra_nguồn_gốc**: Ưu tiên các thương hiệu lớn như 3M, Vietmap, Xiaomi, Givi.",
+    "- **Lắp_đặt_chuyên_nghiệp**: Các thiết bị điện (Camera, Áp suất lốp, Đèn) nên được lắp đặt tại các garage uy tín để tránh nguy cơ chập cháy/hết bình ắc quy. - **Phù_hợp_quy_định_pháp_luật**: Tránh lắp các phụ kiện làm thay đổi kết cấu xe quá mức hoặc vi phạm quy định về đăng kiểm.",
+    "# Kiến Thức Ô Tô & Xe Máy — ShopAI ## 1. Bảo Dưỡng Xe Máy Định Kỳ #",
+    "# Kiến Thức Ô Tô & Xe Máy — ShopAI ## 1. Bảo Dưỡng Xe Máy Định Kỳ # ## Lịch Bảo Dưỡng Cơ Bản\n| Hạng mục | Xe số | Xe tay ga | Ghi chú |\n|---------|-------|----------|---------|\n| Thay dầu nhớt | 1.500–2.000km | 1.500–2.500km | Hoặc 3 tháng/lần |\n| Vệ sinh bugi | 5.000km | 5.000km | Thay mới 10.000km |\n| Thay lọc gió | 10.000km | 10.000km | Ở môi trường bụi: 5.000km |\n| Kiểm tra phanh | 5.000km | 5.000km | Thay má phanh khi mòn <2mm |\n| Thay dây curoa | — | 20.000–30.000km | Xe tay ga |\n| Kiểm tra lốp | Hàng tháng | Hàng tháng | Bơm đúng áp suất |\n| Thay nhớt hộp số | — | 5.000km | Xe tay ga |",
+    "# ## Dầu Nhớt Xe Máy — Chọn Đúng Loại\n| Dòng xe | Loại dầu | Độ nhớt | Nhãn hiệu gợi ý |\n|--------|---------|---------|----------------|\n| Honda Wave, Future | SAE 20W-50, JASO MA2 | Khoáng | Honda Ultra Gold, Motul 3000 |\n| Yamaha Jupiter, Exciter | SAE 10W-40, JASO MA2 | Bán tổng hợp | Yamalube Sport, Castrol PowerCool |\n| Tay ga Honda SH, Vision | SAE 0W-20 / 5W-30 | Tổng hợp | Honda Ultra E | \n| Tay ga Yamaha NVX | SAE 10W-30, JASO MB | Bán tổng hợp | Petronas Syntium |\n| Xe phân khối lớn | SAE 10W-40/15W-50, JASO MA2 | Tổng hợp | Motul 7100, Castrol Power 1 |",
+    "**Phân biệt JASO MA vs MB**:\n- **MA / MA2**: Xe số, côn tay — dầu có độ ma sát cao, bảo vệ ly hợp. - **MB**: Xe tay ga — dầu ít ma sát, tốt cho ly hợp ly tâm tay ga. --- ## 2. Dầu Nhớt Ô Tô # ## Hiểu Về Cấp Độ Nhớt (Viscosity Grade)\n- **SAE 5W-30**: W = Winter (nhiệt độ lạnh). 5 = độ loãng khi lạnh. 30 = độ đặc khi nóng.",
+    "5 = độ loãng khi lạnh. 30 = độ đặc khi nóng. - **5W-30 vs 10W-40**:\n  - 5W-30: Loãng hơn khi lạnh → khởi động dễ hơn, tiết kiệm xăng hơn (xe mới). - 10W-40: Dính hơn khi nóng → bảo vệ tốt hơn cho máy cũ/chạy nhiều. - **Khoáng (Mineral)**: Rẻ, cần thay thường xuyên hơn. - **Bán tổng hợp (Semi-synthetic)**: Cân bằng giá-hiệu quả.",
+    "- **Bán tổng hợp (Semi-synthetic)**: Cân bằng giá-hiệu quả. - **Tổng hợp hoàn toàn (Full synthetic)**: Bền nhất, đắt nhất, thay ít lần hơn. #",
+    "- **Tổng hợp hoàn toàn (Full synthetic)**: Bền nhất, đắt nhất, thay ít lần hơn. # ## Gợi Ý Dầu Nhớt Ô Tô\n| Nhãn hiệu | Loại | Giá (~) | Phù hợp |\n|----------|------|---------|---------|\n| Castrol GTX 10W-40 | Khoáng | 180k/L | Xe cũ, máy đã mòn |\n| Mobil Super 3000 5W-40 | Tổng hợp | 300k/L | Xe đời mới, turbo |\n| Shell Helix HX8 5W-30 | Bán tổng hợp | 250k/L | Đa dụng |\n| Total Quartz 9000 5W-40 | Tổng hợp | 280k/L | Xe châu Âu |\n| Liqui-Moly Leichtlauf 5W-40 | Tổng hợp | 350k/L | Xe Đức, cao cấp |",
+    "--- ## 3. Lốp Xe / Vỏ Xe # ## Đọc Thông Số Lốp\nVí dụ: **205/55 R16 91H**\n- **205**: Chiều rộng lốp (mm)\n- **55**: Tỷ lệ thành lốp (% chiều rộng)\n- **R**: Radial (kiểu bố chéo)\n- **16**: Đường kính vành (inch)\n- **91**: Chỉ số tải (615kg/lốp)\n- **H**: Tốc độ tối đa cho phép (210km/h) #",
+    "# ## Thương Hiệu Lốp Phổ Biến tại VN\n| Thương hiệu | Xuất xứ | Phân khúc | Điểm mạnh |\n|------------|---------|-----------|----------|\n| Bridgestone | Nhật | Phổ thông-Cao cấp | Êm ái, bền |\n| Michelin | Pháp | Cao cấp | An toàn, tiết kiệm nhiên liệu |\n| Continental | Đức | Cao cấp | Bám đường mưa |\n| Yokohama | Nhật | Trung cấp | Ổn định, giá tốt |\n| Kumho | Hàn | Bình dân-Trung | Giá hợp lý |\n| DRC / Casumina | Việt Nam | Bình dân | Rẻ, xe máy |",
+    "# ## Áp Suất Lốp Tiêu Chuẩn Xe Máy\n- Xe số phổ thông (Wave, Future): Trước 25–28 PSI, Sau 28–32 PSI. - Tay ga (SH, Vario): Trước 29–33 PSI, Sau 32–36 PSI. - Xe phân khối lớn: Xem số liệu của nhà sản xuất (thường 36/42 PSI). --- ## 4. Phụ Kiện Ô Tô Phổ Biến #",
+    "--- ## 4. Phụ Kiện Ô Tô Phổ Biến # ## Camera Hành Trình (Dashcam)\n| Model | Giá (~) | Tính năng |\n|-------|---------|-----------|\n| Vietmap C65 | 1.5tr | 2K, GPS, cảnh báo tốc độ VN |\n| 70mai A810 | 2.5tr | 4K, Sony IMX678, WiFi, GPS |\n| Viofo A229 Plus | 3tr | 2K+2K trước sau, GPS, parking mode |\n| BlackVue DR970X | 8tr | 4K, Cloud, parking mode 24h |\n| Nextbase 622GW | 5tr | 4K, Alexa, Emergency SOS |",
+    "**Tiêu chí chọn camera hành trình**:\n- Độ phân giải tối thiểu: 1080p Full HD. Tốt hơn: 2K/4K. - Góc quay: ≥140° để bao phủ làn đường. - Parking mode: Cần nếu xe đỗ ngoài đường thường xuyên. - GPS: Để ghi tốc độ và vị trí. # ## Màn Hình Android Ô Tô\n- **Màn hình DVD Android**: 9–12 inch, hỗ trợ Apple CarPlay/Android Auto. - **Gợi ý**: Kovar, Webvision, Uống Màn Hình Ford/Toyota chuyên dụng.",
+    "- **Gợi ý**: Kovar, Webvision, Uống Màn Hình Ford/Toyota chuyên dụng. - **Tính năng cần có**: Cảm ứng đa điểm, kết nối 4G, camera lùi tích hợp. # ## Hệ Thống Âm Thanh Xe\n- **Loa cánh cửa (door speaker)**: JL Audio C2, Focal Access, Pioneer TS-A. - **Subwoofer**: Rockford Fosgate P3, Alpine Type-R. - **Amplifier**: Kenwood KAC-9106D, Pioneer GM-D9705.",
+    "- **Amplifier**: Kenwood KAC-9106D, Pioneer GM-D9705. - **Đầu đĩa/DSP**: Pioneer DEH-X8800BT, Sony XAV-AX8100. --- ## 5. Chăm Sóc Xe Ô Tô # ## Rửa Xe Đúng Cách\n1. Xả nước áp lực trước để làm mềm bụi. 2. Dùng **Two Bucket Method**: 1 xô nước sạch + 1 xô nước xà phòng. 3. Rửa từ trên xuống dưới, từ ngoài vào trong. 4. Dùng **wash mitt** microfiber (không dùng vải thông thường để tránh xước). 5.",
+    "4. Dùng **wash mitt** microfiber (không dùng vải thông thường để tránh xước). 5. Lau khô bằng khăn microfiber mềm thấm nước tốt. 6. Xử lý bánh xe riêng (bụi phanh rất ăn mòn). # ## Đánh Bóng & Bảo Vệ Sơn\n- **Clay Bar**: Loại bỏ chất bẩn bám sâu, làm mịn bề mặt sơn. - **Polish**: Loại bỏ trầy xước nhỏ, phục hồi độ sáng. - **Wax (Carnauba Wax)**: Bảo vệ sơn 1–3 tháng. Meguiar's Gold Class, Turtle Wax.",
+    "- **Wax (Carnauba Wax)**: Bảo vệ sơn 1–3 tháng. Meguiar's Gold Class, Turtle Wax. - **Sealant**: Polymer, bảo vệ 6–12 tháng. - **Ceramic Coating**: Bảo vệ 2–5 năm, kháng hóa chất, dễ vệ sinh. Gyeon, Gtechniq. # ## Nội Thất Xe\n- **Ghế da**: Dùng leather conditioner (Leather Honey, Chemical Guys) 3–6 tháng/lần. - **Taplo nhựa**: Armor All Protectant hoặc Chemical Guys VRP.",
+    "- **Taplo nhựa**: Armor All Protectant hoặc Chemical Guys VRP. - **Khử mùi**: Ozium Odor Eliminator — xịt vào điều hòa 5 phút sau dùng. - **Thảm lót sàn**: TPE/cao su dễ vệ sinh hơn thảm cỏ; 3D MAXpider, KIWI Master. --- ## 6. Phụ Tùng Thay Thế #",
+    "--- ## 6. Phụ Tùng Thay Thế # ## Phụ Tùng Xe Máy Thường Gặp\n| Phụ tùng | Dấu hiệu cần thay | Chi phí (~) |\n|---------|------------------|------------|\n| Lốc máy bugi | Xe khó nổ, tốn xăng | 20–50k/cái |\n| Má phanh | Tiếng kêu, phanh không ăn | 50–150k/bộ |\n| Dây phanh | Phanh không đều, dây mòn | 50–100k/dây |\n| Bình ắc quy | Xe không nổ, đèn tối | 300–600k |\n| Nhông sên dĩa | Nhông mòn, sên kéo dài | 300–800k/bộ |",
+    "# ## Phụ Tùng Ô Tô Thường Gặp\n| Phụ tùng | Tuổi thọ trung bình | Chi phí VN (~) |\n|---------|-------------------|----------------|\n| Lọc gió động cơ | 15.000–30.000km | 200–500k |\n| Lọc dầu | Mỗi lần thay dầu | 80–200k |\n| Má phanh đĩa | 30.000–50.000km | 300k–1tr/bộ |\n| Bugi | 20.000–40.000km | 150–500k/4 cái |\n| Ắc quy (12V) | 3–5 năm | 1–3tr |\n| Amortisseur (giảm xóc) | 80.000–100.000km | 1–5tr/bộ |",
+    "--- ## 7. Luật Giao Thông & Quy Định Mới # ## Các Lỗi Vi Phạm Phổ Biến & Mức Phạt (2024)\n- Không đội mũ bảo hiểm: 400k–600k (người lái)\n- Chạy quá tốc độ 10–20km/h: 800k–1tr\n- Sử dụng điện thoại khi lái xe: 1–1.5tr (xe máy), 2–3tr (ô tô)\n- Vượt đèn đỏ: 4–6tr (ô tô), 800k–1tr (xe máy)\n- Nồng độ cồn: Từ 5tr (ô tô) đến tước bằng # ## Đăng Kiểm Xe\n- **Ô tô dưới 9 chỗ mới (0–7 năm)**: 2 năm/lần.",
+    "# ## Đăng Kiểm Xe\n- **Ô tô dưới 9 chỗ mới (0–7 năm)**: 2 năm/lần. - **Ô tô từ 7 năm trở lên**: 1 năm/lần. - **Xe máy**: Không bắt buộc đăng kiểm định kỳ (tính đến 2024).",
+    "# Bảo dưỡng & Chăm sóc Xe máy, Ô tô — ShopAI Tài liệu này chứa thông tin về các bộ phận hao mòn, lịch trình bảo dưỡng định kỳ và các lưu ý an toàn khi vận hành phương tiện. ## [BẢO DƯỠNG XE MÁY ĐỊNH KỲ] # ## 1. Dầu nhớt (Engine Oil)\n- **Lịch_thay**: Nên thay sau mỗi 1.500km - 2.000km đối với nhớt thông thường, và 3.000km đối với nhớt tổng hợp toàn phần.",
+    "- **Loại_nhớt**:\n    - Xe số/Xe côn tay: Dùng nhớt chuẩn JASO MA/MA2 (ma sát cao cho ly hợp). - Xe ga (Scooter): Dùng nhớt chuẩn JASO MB (giảm ma sát tối đa). - **Lưu_ý**: Thay dầu nhớt đúng hạn giúp máy bền, mát và tiết kiệm xăng. # ## 2. Phanh & Lốp xe\n- **Phanh_(Brakes)**: Kiểm tra má phanh (Brake pads) định kỳ. Nếu có tiếng kêu \"kít kít\" hoặc tay thắng bóp quá sâu thì nên thay ngay.",
+    "Nếu có tiếng kêu \"kít kít\" hoặc tay thắng bóp quá sâu thì nên thay ngay. - **Lốp_xe_(Tires)**: Kiểm tra độ mòn (gai lốp). Thay lốp sau mỗi 15.000km - 20.000km hoặc khi thấy lốp bị nứt, thủng nhiều lần. Luôn giữ áp suất lốp đúng quy định. --- ## [BẢO DƯỠNG Ô TÔ (CAR MAINTENANCE)] # ## 1. Kiểm tra 5.000km / 6 tháng\n- Thay dầu máy và lọc dầu (Oil filter). - Kiểm tra nước làm mát, nước rửa kính.",
+    "- Kiểm tra nước làm mát, nước rửa kính. - Kiểm tra hệ thống đèn, còi và gạt mưa. # ## 2. Hệ thống lọc & Truyền động\n- **Lọc_gió_động_cơ**: Giúp động cơ \"thở\" sạch. Nên thay mỗi 20.000km. - **Lọc_gió_điều_hòa**: Giúp không khí trong xe sạch, không mùi hôi. Nên thay mỗi 10.000km - 15.000km. - **Ắc_quy**: Thường có tuổi thọ 2-3 năm. Nên kiểm tra cực pin và sạc định kỳ nếu ít đi. ---",
+    "Nên kiểm tra cực pin và sạc định kỳ nếu ít đi. --- ## [LƯU Ý KHI THAY THẾ PHỤ TÙNG]\n- **Phụ_tùng_chính_hãng**: Luôn ưu tiên phụ tùng chính hãng (OEM) để đảm bảo độ tương thích và an toàn tuyệt đối. - **Hàng_giả/Hàng_nhái**: Cảnh giác với các loại dầu nhớt giá rẻ bất thường (có thể là nhớt tái chế), bugi giả làm hỏng động cơ.",
+    "- **Bảo_hành**: Giữ lại hóa đơn bảo dưỡng để bảo vệ quyền lợi bảo hành của hãng nếu xe gặp sự cố nghiêm trọng. --- ## [MẸO LÁI XE AN TOÀN & TIẾT KIỆM]\n- **Kiểm_tra_áp_suất_lốp**: Lốp quá non làm tăng ma sát, tốn xăng và nhanh hỏng lốp. - **Lái_điềm_tĩnh**: Tránh tăng tốc đột ngột và phanh gấp thường xuyên giúp tiết kiệm 15% nhiên liệu và bảo vệ hệ thống truyền động.",
+    "- **Không_chở_quá_tải**: Giúp xe vận hành ổn định và kéo dài tuổi thọ hệ thống giảm xóc (phuộc)."
+  ],
+  "metadata": [
+    {
+      "source": "car_acc.md",
+      "document": "Car Acc",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 0
+    },
+    {
+      "source": "car_acc.md",
+      "document": "Car Acc",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 1
+    },
+    {
+      "source": "car_acc.md",
+      "document": "Car Acc",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 2
+    },
+    {
+      "source": "car_acc.md",
+      "document": "Car Acc",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 3
+    },
+    {
+      "source": "car_acc.md",
+      "document": "Car Acc",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 4
+    },
+    {
+      "source": "car_acc.md",
+      "document": "Car Acc",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 5
+    },
+    {
+      "source": "car_acc.md",
+      "document": "Car Acc",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 6
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 0
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 1
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 2
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 3
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 4
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 5
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 6
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 7
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 8
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 9
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 10
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 11
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 12
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 13
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 14
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 15
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 16
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 17
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 18
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 19
+    },
+    {
+      "source": "automotive_knowledge.md",
+      "document": "Automotive Knowledge",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 20
+    },
+    {
+      "source": "maintenance.md",
+      "document": "Maintenance",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 0
+    },
+    {
+      "source": "maintenance.md",
+      "document": "Maintenance",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 1
+    },
+    {
+      "source": "maintenance.md",
+      "document": "Maintenance",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 2
+    },
+    {
+      "source": "maintenance.md",
+      "document": "Maintenance",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 3
+    },
+    {
+      "source": "maintenance.md",
+      "document": "Maintenance",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 4
+    },
+    {
+      "source": "maintenance.md",
+      "document": "Maintenance",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 5
+    },
+    {
+      "source": "maintenance.md",
+      "document": "Maintenance",
+      "category": "o_to",
+      "category_name": "Ô tô & Xe máy",
+      "chunk_index": 6
+    }
+  ]
+}

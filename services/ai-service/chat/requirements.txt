@@ -1,0 +1,17 @@
+# === Core Backend ===
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+
+# === MongoDB ===
+motor>=3.5.0
+pymongo[srv]>=4.9.0,<4.10
+
+# === RAG & LLM ===
+langchain
+langchain-ollama
+langchain-community
+langchain-text-splitters
+chromadb
+sentence-transformers

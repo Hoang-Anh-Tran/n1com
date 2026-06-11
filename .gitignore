@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.git/index.lock
+
+# Model checkpoints & large files
+*.pt
+*.pth
+*.bin
+*.pkl
+*.h5
+*.model
+checkpoints/
+
+# Databases & runtime data
+neo4j/data/
+services/ai-service/chat/knowledge_base/chroma_db/
+services/ai-service/kb/knowledge_base/chroma_db/
+services/ai-service/analytics/models/checkpoints/
+services/product-service/chroma_db/
+chroma_db/
+
+# Logs & Env
+logs/
+*.log
+.env

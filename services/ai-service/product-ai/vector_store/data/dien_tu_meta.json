@@ -1,0 +1,230 @@
+{
+  "texts": [
+    "# Tư vấn Điện thoại Thông minh (Smartphone) — ShopAI Tài liệu này cung cấp kiến thức về các dòng smartphone, hệ điều hành (iOS vs Android), chip xử lý và công nghệ camera hiện nay. ## [PHÂN LOẠI THEO PHÂN KHÚC GIÁ] # ## 1. Phân khúc Flagship (Cao cấp) — Trên 20 triệu đồng\n- **Đặc_điểm**: Chip mạnh nhất, màn hình đẹp nhất, camera chuyên nghiệp, hỗ trợ cập nhật lâu dài (5-7 năm).",
+    "- **Sản_phẩm_nổi_bật**:\n    - **iPhone 16 Pro Max**: Chip A18 Pro mạnh nhất thế giới, vỏ Titan, quay phim ProRes chuyên nghiệp. Giá ~34.000.000đ. - **Samsung Galaxy S25 Ultra**: Bút S-Pen thần thánh, camera 200MP zoom cực xa, màn hình ít phản xạ nhất thế giới. Giá ~32.000.000đ. - **Xiaomi 15 Ultra**: Hợp tác với Leica, cảm biến 1 inch cho ảnh chụp như máy ảnh cơ. Giá ~28.000.000đ. # ## 2.",
+    "Giá ~28.000.000đ. # ## 2. Phân khúc Cận cao cấp (Premium Mid-range) — 12-18 triệu đồng\n- **Đặc_điểm**: Thiết kế đẹp, hiệu năng gần bằng flagship nhưng cắt bớt một số tính năng như sạc không dây hoặc zoom quang học quá xa. - **Sản_phẩm_nổi_bật**:\n    - **iPhone 15 (Standard)**: Nhỏ gọn, màu sắc đẹp, hiệu năng vẫn cực tốt cho đại đa số người dùng. Giá ~19.000.000đ.",
+    "Giá ~19.000.000đ. - **Samsung Galaxy S24 FE**: Trải nghiệm AI của Samsung với mức giá dễ tiếp cận. Giá ~14.000.000đ. - **Oppo Reno 13 Pro**: Chuyên gia thiết kế và selfie, mỏng nhẹ. Giá ~13.000.000đ. # ## 3. Phân khúc Tầm trung (Mid-range) — 6-10 triệu đồng\n- **Đặc_điểm**: Pin trâu, sạc nhanh, màn hình 120Hz mượt mà. Đạt được sự cân bằng tốt nhất giữa giá và hiệu năng.",
+    "Đạt được sự cân bằng tốt nhất giữa giá và hiệu năng. - **Sản_phẩm_nổi_bật**:\n    - **Samsung Galaxy A55 5G**: Kháng nước IP67, khung nhôm chắc chắn, thương hiệu tin cậy. Giá ~10.500.000đ. - **Redmi Note 14 Pro+**: Sạc cực nhanh 90W-120W, pin 6000mAh dùng 2 ngày. Giá ~8.000.000đ. --- ## [CÁC THÔNG SỐ CẦN LƯU Ý KHI MUA] #",
+    "Giá ~8.000.000đ. --- ## [CÁC THÔNG SỐ CẦN LƯU Ý KHI MUA] # ## Vi xử lý (Chipset) — \"Bộ não\" của máy\n- **Apple A-series**: Luôn dẫn đầu về hiệu năng đơn nhân và sự mượt mà lâu dài. - **Qualcomm Snapdragon**: Phổ biến nhất trên Android. Dòng Snapdragon 8 Gen-series là mạnh nhất cho gaming. - **MediaTek Dimensity**: Hiệu năng trên giá thành cực tốt.",
+    "- **MediaTek Dimensity**: Hiệu năng trên giá thành cực tốt. Dòng Dimensity 9000-series hiện nay đã ngang ngửa Snapdragon. # ## Công nghệ Màn hình\n- **AMOLED / Dynamic AMOLED 2X**: Màu sắc rực rỡ, độ tương phản tuyệt vời, giúp tiết kiệm pin khi dùng chế độ tối (Dark Mode). - **Tần số quét 120Hz (ProMotion)**: Giúp các thao tác vuốt chạm, cuộn trang trở nên mượt mà, không bị khựng (lag). #",
+    "# ## Công nghệ Camera\n- **Độ phân giải (Megapixel)**: Số chấm cao (như 200MP) giúp ảnh sắc nét khi crop, nhưng kích thước cảm biến quan trọng hơn cho việc chụp đêm. - **Chế độ Ban đêm (Night Mode)**: Phơi sáng lâu hơn để thu nhiều ánh sáng, giảm nhiễu hạt (noise). - **Chống rung quang học (OIS)**: Cực kỳ quan trọng để ảnh không bị nhòe và video không bị rung. --- ## [HỆ ĐIỀU HÀNH: iOS vs ANDROID] #",
+    "--- ## [HỆ ĐIỀU HÀNH: iOS vs ANDROID] # ## iOS (Apple iPhone)\n- **Ưu_điểm**: Mượt mà, bảo mật cực cao, hệ sinh thái đồ sộ (AirPods, iPad, Mac), giá trị bán lại cao. - **Nhược_điểm**: Tùy biến hạn chế, giá sản phẩm cao, chuyển dữ liệu sang thiết bị không phải của Apple hơi phức tạp. #",
+    "# ## Android (Samsung, Xiaomi, Oppo...)\n- **Ưu_điểm**: Đa dạng mẫu mã, giá từ rẻ đến đắt, tùy biến giao diện thoải mái, thoải mái cài ứng dụng bên ngoài (APK). - **Nhược_điểm**: Cập nhật phần mềm không đồng đều giữa các hãng, máy giá rẻ nhanh bị chậm sau 1-2 năm.",
+    "# Phụ kiện & Thiết bị ngoại vi — ShopAI Tài liệu này tổng hợp thông tin về các thiết bị bổ trợ cho máy tính và điện thoại, giúp tối ưu hóa hiệu suất làm việc và giải trí. ## [THIẾT BỊ NGHE NHÌN] # ## 1. Tai nghe (Headphones & TWS)\n- **Tai_nghe_Chống_ồn_(ANC)**: Công nghệ lọc bỏ tạp âm môi trường, cực kỳ hữu ích cho người làm việc trong không gian ồn ào hoặc thường xuyên đi máy bay.",
+    "- **Sony WH-1000XM5**: Đứng đầu về khả năng chống ồn và thời lượng pin 30h. Giá ~8.000.000đ. - **Apple AirPods Max**: Thiết kế kim loại cực sang trọng, giả lập âm thanh vòm (Spatial Audio) tuyệt vời. Giá ~13.000.000đ. - **Tai_nghe_True_Wireless_(TWS)**: Nhỏ gọn, thuận tiện cho việc di chuyển. - **AirPods Pro 2**: Tương thích tốt nhất với iPhone, độ trễ cực thấp. Giá ~6.000.000đ.",
+    "Giá ~6.000.000đ. - **Sony WF-1000XM5**: Chất âm Hi-Res sắc nét, chống ồn tốt nhất trong dòng nhét tai. Giá ~5.500.000đ. # ## 2. Màn hình máy tính (Monitors)\n- **Màn_hình_Văn_phòng**: Tập trung vào khả năng bảo vệ mắt (Eye care), lọc ánh sáng xanh. - **Dell UltraSharp U2422H**: Độ chuẩn màu cực cao cho dân đồ họa và văn phòng cao cấp. Giá ~6.500.000đ.",
+    "Giá ~6.500.000đ. - **Màn_hình_Gaming**: Tập trung vào tần số quét cao (144Hz+) và tốc độ phản hồi thấp (1ms). - **Samsung Odyssey G5**: Màn hình cong, mang lại trải nghiệm nhập vai tốt khi chơi game. Giá ~7.500.000đ. - **LG 27GP850**: Màn hình IPS 165Hz, chuẩn màu cao, là lựa chọn \"quốc dân\" cho game thủ. Giá ~8.500.000đ. --- ## [THIẾT BỊ ĐIỀU KHIỂN] # ## 1.",
+    "Giá ~8.500.000đ. --- ## [THIẾT BỊ ĐIỀU KHIỂN] # ## 1. Bàn phím cơ (Mechanical Keyboards)\n- **Ưu_điểm**: Cảm giác gõ sướng, độ bền lên tới 50 triệu lần nhấn, có thể thay đổi phím (keycap) và công tắc (switch) theo sở thích. - **Dòng_phổ_biến**:\n    - **Keychron K-series**: Kết nối Bluetooth đa thiết bị (Windows/Mac/Android), phù hợp cho người hay di chuyển. Giá ~2.000.000đ.",
+    "Giá ~2.000.000đ. - **Razer BlackWidow**: Trang bị đèn LED RGB rực rỡ, phù hợp cho setup gaming. Giá ~3.500.000đ. # ## 2. Chuột máy tính (Mouse)\n- **Chuột_Văn_phòng**: Ưu tiên thiết kế công thái học (Ergonomic) giúp giảm mỏi cổ tay. - **Logitech MX Master 3S**: Chuột tốt nhất cho công việc với con lăn siêu tốc. Giá ~2.500.000đ. - **Chuột_Gaming**: Cảm biến DPI cực nhạy, độ trễ 1ms.",
+    "Giá ~2.500.000đ. - **Chuột_Gaming**: Cảm biến DPI cực nhạy, độ trễ 1ms. - **Logitech G502 X Plus**: Nhiều phím lập trình, cảm biến Hero 25K. Giá ~3.000.000đ. --- ## [THIẾT BỊ LƯU TRỮ & KẾT NỐI] # ## 1. Ổ cứng di động (External Drive)\n- **HDD_Di_động**: Dung lượng lớn (1TB-4TB), giá rẻ, phù hợp lưu trữ dữ liệu lâu dài. - **SSD_Di_động**: Tốc độ cực nhanh, nhỏ gọn như bao diêm, chống va đập tốt.",
+    "- **SSD_Di_động**: Tốc độ cực nhanh, nhỏ gọn như bao diêm, chống va đập tốt. Phù hợp sao chép dữ liệu nhanh và video 4K. Giá ~2.500.000đ cho 1TB. # ## 2. Hub chuyển đổi (Cáp & Hub USB-C)\n- Cực kỳ cần thiết cho người dùng MacBook hoặc laptop mỏng nhẹ chỉ có cổng USB-C. - Nên chọn loại 5-in-1 hoặc 7-in-1 có cổng HDMI, USB-A và khe cắm thẻ nhớ SD.",
+    "# Tư vấn Laptop Chuyên sâu — ShopAI Tài liệu này chứa thông số kỹ thuật, gợi ý chọn mua và các lưu ý sử dụng cho các dòng Laptop tại thị trường Việt Nam. ## [PHÂN LOẠI THEO MỤC ĐÍCH SỬ DỤNG] # ## 1. Laptop Văn Phòng & Doanh Nhân (Office & Business)\n- **Tập_khách_hàng**: Nhân viên hành chính, kế toán, quản lý, doanh nhân cần sự bền bỉ và di động.",
+    "- **Yêu_cầu_phần_cứng**:\n    - CPU: Intel Core i5/i7 thế hệ 12 trở lên hoặc Ryzen 5/7 dòng U (tiết kiệm điện). - RAM: Tối thiểu 8GB (khuyến nghị 16GB để mở nhiều tab Chrome/Excel). - Màn hình: 13-14 inch, độ phân giải FHD, chống chói. - **Sản_phẩm_gợi_ý**:\n    - **Lenovo ThinkPad E14 Gen 5**: Bàn phím tốt nhất thế giới, độ bền chuẩn quân đội. Giá ~16.500.000đ.",
+    "Giá ~16.500.000đ. - **HP EliteBook 840 G10**: Thiết kế nhôm sang trọng, bảo mật vân tay và khuôn mặt. Giá ~25.000.000đ. - **Asus ExpertBook B1**: Nhẹ, giá cực tốt cho dân văn phòng cơ bản. Giá ~11.000.000đ. - **Lưu_ý**: Nên ưu tiên các dòng có bảo hành tận nơi và hỗ trợ xuất cổng HDMI/VGA cho thuyết trình. # ## 2.",
+    "# ## 2. Laptop Sinh Viên IT & Lập Trình (Developer)\n- **Tập_khách_hàng**: Sinh viên CNTT, lập trình viên, tester. - **Yêu_cầu_phần_cứng**:\n    - CPU: Tối thiểu 6 nhân 12 luồng (Core i7 hoặc Ryzen 7 dòng H/HS). - RAM: Ít nhất 16GB (để chạy Docker, máy ảo, IDE nặng). - Bàn phím: Hành trình phím sâu để gõ code lâu không mỏi.",
+    "- Bàn phím: Hành trình phím sâu để gõ code lâu không mỏi. - **Sản_phẩm_gợi_ý**:\n    - **Apple MacBook Air M3 (16GB RAM)**: Tối ưu cho lập trình web, mobile (iOS). Pin cực lâu. Giá ~32.000.000đ. - **Lenovo IdeaPad Slim 5 Pro**: Màn hình 2K sắc nét, đa nhiệm tốt. Giá ~18.500.000đ. - **Dell Precision 3581**: Máy trạm (Workstation) cho lập trình hệ thống nặng và mô phỏng. Giá ~35.000.000đ. # ## 3.",
+    "Giá ~35.000.000đ. # ## 3. Laptop Gaming (Game thủ)\n- **Yêu_cầu_phần_cứng**:\n    - GPU (Card đồ họa): Bắt buộc có card rời RTX 3050, 4050, 4060 trở lên. - Tần số quét (Refresh rate): 144Hz hoặc 165Hz để chơi game không bị xé hình. - **Sản_phẩm_gợi_ý**:\n    - **Asus ROG Strix G16**: Hệ thống tản nhiệt 3 quạt, RTX 4060, thiết kế đậm chất game thủ. Giá ~34.000.000đ.",
+    "Giá ~34.000.000đ. - **Acer Nitro V**: Cấu hình cực mạnh trên giá tiền. Giá ~21.000.000đ. - **Lenovo Legion 5**: Cân bằng cực tốt giữa hiệu năng và thiết kế (có thể dùng đi làm/đi học). Giá ~31.000.000đ. --- ## [THÔNG SỐ KỸ THUẬT — GIẢI THÍCH CHI TIẾT] #",
+    "Giá ~31.000.000đ. --- ## [THÔNG SỐ KỸ THUẬT — GIẢI THÍCH CHI TIẾT] # ## Card đồ họa (GPU)\n- **Nvidia RTX 40-series**: Hỗ trợ công nghệ DLSS 3.0 giúp tăng FPS cực mạnh cho game và render video nhanh hơn 2-3 lần so với card onboard. # ## Ổ cứng SSD\n- **NVMe PCIe Gen 4**: Tốc độ đọc lên tới 5000-7000MB/s. Khởi động Windows chỉ mất 5 giây.",
+    "Khởi động Windows chỉ mất 5 giây. - **Dung lượng**: 256GB (chỉ đủ dùng văn phòng), 512GB (khuyến nghị phổ thông), 1TB+ (cho người làm video và game thủ). # ## Màn hình OLED vs IPS\n- **OLED**: Màu đen tuyệt đối, độ tương phản cực cao, phù hợp xem phim và thiết kế đồ họa. - **IPS**: Độ bền cao, góc nhìn rộng, giá rẻ hơn, màu sắc trung thực cho dân kỹ thuật. ---",
+    "--- ## [BẢO TRÌ & LƯU Ý SỬ DỤNG]\n- **Vệ_sinh**: Nên vệ sinh và thay keo tản nhiệt mỗi 12-18 tháng. - **Pin**: Không nên dùng cạn pin đến 0%. Nên cắm sạc khi làm việc nặng (gaming, render) để laptop đạt hiệu suất tối đa. - **Nâng_cấp**: Trước khi mua cần hỏi rõ RAM có bị hàn chết (soldered) hay không để có thể nâng cấp sau này."
+  ],
+  "metadata": [
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 0
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 1
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 2
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 3
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 4
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 5
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 6
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 7
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 8
+    },
+    {
+      "source": "smartphones.md",
+      "document": "Smartphones",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 9
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 0
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 1
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 2
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 3
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 4
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 5
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 6
+    },
+    {
+      "source": "accessories.md",
+      "document": "Accessories",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 7
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 0
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 1
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 2
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 3
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 4
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 5
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 6
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 7
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 8
+    },
+    {
+      "source": "laptops.md",
+      "document": "Laptops",
+      "category": "dien_tu",
+      "category_name": "Điện tử & Công nghệ",
+      "chunk_index": 9
+    }
+  ]
+}

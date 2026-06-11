@@ -1,0 +1,12 @@
+"""User Service — Admin registration."""
+from django.contrib import admin
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+
+@admin.register(User)
+class UserAdmin(admin.ModelAdmin):
+    list_display = ['username', 'email', 'role', 'segment', 'total_spent', 'is_active']
+    list_filter = ['role', 'segment', 'is_active']
+    search_fields = ['username', 'email']

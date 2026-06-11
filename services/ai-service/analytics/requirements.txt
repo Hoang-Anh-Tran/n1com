@@ -1,0 +1,13 @@
+# === Core Backend ===
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+
+# === MongoDB ===
+motor>=3.5.0
+pymongo[srv]>=4.9.0,<4.10
+
+# === Deep Learning (CPU-only) ===
+torch --index-url https://download.pytorch.org/whl/cpu
+numpy
